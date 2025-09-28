@@ -1,0 +1,135 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CaptionStream - HTML5 Video Player</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="index.js"></script>
+</head>
+
+<body>
+    <section id="mainwrapper">
+        <section id="controlswrapper">
+            <h1 class="title">Controls</h1>
+            <details open>
+                <summary>Play | Pause</summary>
+                <input type="button" value="Play" onclick="playpausefun(event);" />
+            </details>
+            <details>
+                <summary>Media Size</summary>
+                <select onchange="changemediasize(event);">
+                    <option>Select Media Size</option>
+                    <option value="small">Small</option>
+                    <option value="medium">Medium</option>
+                    <option value="large">Large</option>
+                    <option value="original">Original</option>
+                    <option value="fullscreen">FullScreen</option>
+                </select>
+            </details>
+            <details>
+                <summary>Volume</summary>
+                <input type="range" min="0" max="1" step="0.1" value="0.8" onchange="changevolume(event);" />
+            </details>
+            <details>
+                <summary>Mute | Loop</summary>
+                <input type="checkbox" onchange="mutefun();" /> Mute <br />
+                <input type="checkbox" onchange="loopfun();" /> Loop<br />
+            </details>
+            <details>
+                <summary>Seek Bar</summary>
+                <input type="range" min="0" max="100" value="0" step="any" onchange="changeseekbarfun(event);"
+                    id="seekbar" />
+            </details>
+            <details>
+                <summary>Playback Rate</summary>
+                <div class="side-menu-options speed-options">
+                    <input type="button" data-speed="0.5" value="0.5×" />
+                    <input type="button" data-speed="0.75" value="0.75×" />
+                    <input type="button" data-speed="1" value="1×" data-default />
+                    <input type="button" data-speed="1.25" value="1.25×" />
+                    <input type="button" data-speed="1.5" value="1.5×" />
+                    <input type="button" data-speed="2" value="2×" />
+                </div>
+            </details>
+            <details>
+                <summary>Captions</summary>
+                <div class="side-menu-options caption-options">
+                    <input type="button" data-lang="off" value="Off" />
+                    <input type="button" data-lang="en" value="English" />
+                    <input type="button" data-lang="de" value="Deutsch" />
+                    <input type="button" data-lang="es" value="Español" />
+                </div>
+            </details>
+        </section>
+        <section id="videowrapper">
+            <div class="video-title">Sintel - Blender Animation Studio</div>
+            <div class="loading"></div>
+            <div class="error-message"></div>
+            <div class="custom-controls">
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                    <div class="progress-handle"></div>
+                    <div class="preview-thumbnail"></div>
+                </div>
+                <div class="controls-row">
+                    <div class="control-group">
+                        <button class="control-button play-pause">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <div class="volume-control">
+                            <button class="control-button volume-btn">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <input type="range" class="volume-slider" min="0" max="1" step="0.1" value="0.8">
+                        </div>
+                        <span class="time-display-modern">00:00 / 00:00</span>
+                    </div>
+                    <div class="control-group">
+                        <div class="speed-container">
+                            <button class="control-button speed-btn" title="Playback Speed">
+                                <i class="fas fa-tachometer-alt"></i>
+                            </button>
+                            <div class="speed-menu">
+                                <div class="speed-option" data-speed="0.5">0.5×</div>
+                                <div class="speed-option" data-speed="0.75">0.75×</div>
+                                <div class="speed-option" data-speed="1" data-default>1×</div>
+                                <div class="speed-option" data-speed="1.25">1.25×</div>
+                                <div class="speed-option" data-speed="1.5">1.5×</div>
+                                <div class="speed-option" data-speed="2">2×</div>
+                            </div>
+                        </div>
+                        <div class="captions-container">
+                            <button class="control-button captions-btn" title="Captions">
+                                <i class="fas fa-closed-captioning"></i>
+                            </button>
+                            <div class="captions-menu">
+                                <div class="caption-option" data-lang="off">Off</div>
+                                <div class="caption-option" data-lang="en">English</div>
+                                <div class="caption-option" data-lang="de">Deutsch</div>
+                                <div class="caption-option" data-lang="es">Español</div>
+                            </div>
+                        </div>
+                        <button class="control-button fullscreen-btn" title="Fullscreen">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <video id="myvideo" preload="metadata" width="100%" height="100%">
+                <source src="videos/sintel-short.mp4" type="video/mp4">
+                <source src="videos/sintel-short.webm" type="video/webm">
+                <track label="English" kind="subtitles" srclang="en" src="subtitles/vtt/sintel-en.vtt" default>
+                <track label="Deutsch" kind="subtitles" srclang="de" src="subtitles/vtt/sintel-de.vtt">
+                <track label="Español" kind="subtitles" srclang="es" src="subtitles/vtt/sintel-es.vtt">
+                <p>Your browser doesn't support HTML5 video. Here is a <a href="videos/sintel-short.mp4">link to the
+                        video</a> instead.</p>
+            </video>
+        </section>
+    </section>
+</body>
+
+</html>
